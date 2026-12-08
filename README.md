@@ -268,6 +268,19 @@ chatgpt \
   "what should I wear today"
 ```
 
+Floo MCP example (production MCP server for building and running web apps):
+
+```shell
+chatgpt \
+  --mcp "https://api.getfloo.com/mcp" \
+  --mcp-tool "list_apps" \
+  --mcp-header "Authorization: Bearer $FLOO_KEY" \
+  "which apps do I have on Floo?"
+```
+
+Floo lets you build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage,
+managed through MCP. See the [Floo MCP guide](https://getfloo.com/docs/guides/mcp) for the full tool list.
+
 Using `--mcp-params` (raw JSON) instead of multiple `--mcp-param` flags:
 
 ```shell

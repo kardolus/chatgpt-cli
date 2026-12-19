@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"github.com/kardolus/chatgpt-cli/agent/types"
 	"os/exec"
+	"strings"
 	"time"
 )
 
@@ -46,6 +48,10 @@ func (r *ExecShellRunner) Run(
 		var ee *exec.ExitError
 		if errors.As(err, &ee) {
 			exit = ee.ExitCode()
+		} else {
+			// The command never started (e.g. not found). Report it: an empty
+			// "success" would leave the agent guessing.
+			return types.Result{}, startError(name, err)
 		}
 	}
 
@@ -55,4 +61,12 @@ func (r *ExecShellRunner) Run(
 		ExitCode: exit,
 		Duration: time.Since(start),
 	}, nil
+}
+
+func startError(name string, err error) error {
+	if strings.ContainsAny(name, " \t\n|&;<>") {
+		return fmt.Errorf("could not run %q: command must be a single executable with its arguments in args; "+
+			"there is no shell, so pipes and redirects don't work: %w", name, err)
+	}
+	return fmt.Errorf("could not run %q: %w", name, err)
 }

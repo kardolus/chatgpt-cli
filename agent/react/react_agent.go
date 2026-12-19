@@ -292,6 +292,8 @@ You have access to these tools:
 
 1. shell - Execute shell commands
    Fields: "command" (string), "args" (array of strings)
+   "command" is ONE executable and every argument goes in "args", e.g. "command": "ls", "args": ["-la"].
+   There is no shell: pipes, redirects, globs and && do not work.
 
 2. llm - Request reasoning or summarization
    Fields: "prompt" (string)

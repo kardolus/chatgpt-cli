@@ -64,7 +64,7 @@ func (c *Client) queryCompletions(ctx context.Context) (string, int, error) {
 			return "", total, err
 		}
 
-		endpoint := c.getChatEndpoint()
+		endpoint := c.getChatEndpoint(ctx)
 		c.printRequestDebugInfo(endpoint, body, nil)
 
 		raw, err := c.Caller.Post(ctx, endpoint, body, false)

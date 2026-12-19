@@ -529,12 +529,12 @@ environment variables, a config.yaml file, and default values, in that respectiv
 | `auth_token_prefix`      | The prefix to be added before the token in the `auth_header`.                                                                                          | 'Bearer '                      |
 | `completions_path`       | The API endpoint for completions.                                                                                                                      | '/v1/chat/completions'         |
 | `context_window`         | The memory limit for how much of the conversation can be remembered at one time.                                                                       | 8192                           |
-| `effort`                 | Sets the reasoning effort. Used by gpt-5 and o1-pro models.                                                                                            | 'low'                          |
+| `effort`                 | Sets the reasoning effort. Used by gpt-5 and later, and o1-pro.                                                                                            | 'low'                          |
 | `frequency_penalty`      | Number between -2.0 and 2.0. Positive values penalize new tokens based on their existing frequency in the text so far.                                 | 0.0                            |
 | `image_edits_path`       | The API endpoint for image editing.                                                                                                                    | '/v1/images/edits'             |
 | `image_generations_path` | The API endpoint for image generation.                                                                                                                 | '/v1/images/generations'       |
 | `max_tokens`             | The maximum number of tokens that can be used in a single API call.                                                                                    | 4096                           |
-| `model`                  | The GPT model used by the application.                                                                                                                 | 'gpt-4o'                       |
+| `model`                  | The GPT model used by the application.                                                                                                                 | 'gpt-6-luna'                   |
 | `models_path`            | The API endpoint for accessing model information.                                                                                                      | '/v1/models'                   |
 | `presence_penalty`       | Number between -2.0 and 2.0. Positive values penalize new tokens based on whether they appear in the text so far.                                      | 0.0                            |
 | `responses_path`         | The API endpoint for responses. Used by o1-pro models.                                                                                                 | '/v1/responses'                |
@@ -568,6 +568,22 @@ environment variables, a config.yaml file, and default values, in that respectiv
   from the one-shot `--mcp-tool` context injection. Function calling forces
   non-streaming (`--query`) mode, since a tool call must be received in full
   before it can be dispatched.
+
+### Models and API routing
+
+The default model is `gpt-6-luna`, OpenAI's replacement for `gpt-4o` (which OpenAI shuts down on January 14, 2027).
+To use a stronger model, for example in agent mode, run `chatgpt --set-model gpt-6.1-terra`, or pass `--model` for a
+single query. If you point `url` at another provider, set `model` to one that provider offers.
+
+GPT-5 and later models use the Responses API, with these differences:
+
+* **JSON mode, images and `--tools`** use Chat Completions, so they can't be combined with `--web`.
+* **`--tools` runs without reasoning** on these models, because Chat Completions requires it. Models that can't turn
+  reasoning off, such as `gpt-6.2-sol` and `gpt-6.3-astra`, don't support `--tools` yet.
+* **`top_p`, `frequency_penalty` and `presence_penalty` are not sent**, and neither is `temperature` for GPT-6 and
+  later, because the models reject them.
+* **Reasoning tokens count towards `max_tokens`.** Raise it if long answers are cut off.
+* **Other providers**: when `url` isn't an OpenAI host, GPT-6 and later use Chat Completions, except with `--web`.
 
 ### Agent Configuration
 

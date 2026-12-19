@@ -26,6 +26,7 @@ type CompletionsRequest struct {
 	Tools            []FunctionTool  `json:"tools,omitempty"`
 	ToolChoice       interface{}     `json:"tool_choice,omitempty"`
 	ResponseFormat   *ResponseFormat `json:"response_format,omitempty"`
+	ReasoningEffort  string          `json:"reasoning_effort,omitempty"`
 }
 
 type Message struct {

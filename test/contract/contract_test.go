@@ -123,12 +123,12 @@ func testContract(t *testing.T, when spec.G, it spec.S) {
 	when("accessing the responses endpoint", func() {
 		it("should return a successful response with expected keys and content", func() {
 			body := api.ResponsesRequest{
-				Model: "o1-pro",
+				Model: cfg.Model,
 				Input: []api.Message{{
 					Role:    client.UserRole,
 					Content: "what is the capital of sweden",
 				}},
-				MaxOutputTokens: 64,
+				MaxOutputTokens: 1024,
 				Reasoning: api.Reasoning{
 					Effort: "low",
 				},
@@ -148,7 +148,7 @@ func testContract(t *testing.T, when spec.G, it spec.S) {
 			Expect(data.ID).To(HavePrefix("resp_"))
 			Expect(data.Object).To(Equal("response"))
 			Expect(data.CreatedAt).To(BeNumerically(">", 0))
-			Expect(data.Model).To(ContainSubstring("o1-pro"))
+			Expect(data.Model).To(ContainSubstring(cfg.Model))
 			Expect(data.Status).To(SatisfyAny(Equal("completed"), Equal("incomplete")))
 			Expect(data.Output).NotTo(BeEmpty())
 

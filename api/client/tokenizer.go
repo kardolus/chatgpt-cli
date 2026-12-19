@@ -81,7 +81,8 @@ var (
 // ORDER MATTERS: the first matching prefix wins, so the o200k_base entries
 // (gpt-4o, gpt-4.1, ...) must precede the broader cl100k_base "gpt-4" entry.
 // tiktoken-go v0.1.8 predates gpt-5 and the o1/o3/o4 series, so we can't defer
-// to its EncodingForModel; this table is the single place to add new families.
+// to its EncodingForModel; this table is the place to add new families. GPT-5 and
+// later are matched by generation in encodingForModel.
 var modelEncodingPrefixes = []struct {
 	prefix   string
 	encoding string
@@ -91,7 +92,6 @@ var modelEncodingPrefixes = []struct {
 	{"chatgpt-4o", encodingO200KBase},
 	{"gpt-4.1", encodingO200KBase},
 	{"gpt-4.5", encodingO200KBase},
-	{"gpt-5", encodingO200KBase},
 	{"o1", encodingO200KBase},
 	{"o3", encodingO200KBase},
 	{"o4", encodingO200KBase},
@@ -109,6 +109,9 @@ func encodingForModel(model string) (string, bool) {
 	m := strings.ToLower(strings.TrimSpace(model))
 	if m == "" {
 		return "", false
+	}
+	if gptGeneration(m) >= 5 {
+		return encodingO200KBase, true
 	}
 	for _, e := range modelEncodingPrefixes {
 		if strings.HasPrefix(m, e.prefix) {

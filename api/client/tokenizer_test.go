@@ -22,7 +22,7 @@ func testTokenizer(t *testing.T, when spec.G, it spec.S) {
 	when("encodingForModel()", func() {
 		it("maps modern models to o200k_base", func() {
 			for _, m := range []string{"gpt-4o", "gpt-4o-2024-08-06", "chatgpt-4o-latest",
-				"gpt-4.1", "gpt-4.5-preview", "gpt-5", "gpt-5-mini", "o1", "o1-mini", "o3", "o4-mini"} {
+				"gpt-4.1", "gpt-4.5-preview", "gpt-5", "gpt-5-mini", "gpt-6-luna", "gpt-6.1-terra", "o1", "o1-mini", "o3", "o4-mini"} {
 				enc, ok := encodingForModel(m)
 				Expect(ok).To(BeTrue(), m)
 				Expect(enc).To(Equal(encodingO200KBase), m)

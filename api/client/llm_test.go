@@ -842,12 +842,13 @@ func testLLM(t *testing.T, when spec.G, it spec.S) {
 				result, err := subject.ListModels()
 				Expect(err).NotTo(HaveOccurred())
 				Expect(result).NotTo(BeEmpty())
-				Expect(result).To(HaveLen(5))
+				Expect(result).To(HaveLen(6))
 				Expect(result[0]).To(Equal("- gpt-3.5-env-model"))
 				Expect(result[1]).To(Equal("* gpt-3.5-turbo (current)"))
 				Expect(result[2]).To(Equal("- gpt-3.5-turbo-0301"))
 				Expect(result[3]).To(Equal("- gpt-4o"))
-				Expect(result[4]).To(Equal("- o1-mini"))
+				Expect(result[4]).To(Equal("- gpt-6-luna"))
+				Expect(result[5]).To(Equal("- o1-mini"))
 			})
 		})
 	})
@@ -931,6 +932,44 @@ func testCapabilities(t *testing.T, when spec.G, it spec.S) {
 				supportsStreaming: true,
 				isRealtime:        false,
 				supportsWebSearch: true,
+			},
+			{
+				model:             "gpt-6-luna",
+				supportsTemp:      false,
+				supportsTopP:      false,
+				usesResponses:     true,
+				omitFirstSystem:   false,
+				supportsStreaming: true,
+				isRealtime:        false,
+				supportsWebSearch: true,
+			},
+			{
+				model:             "gpt-10.2-future",
+				supportsTemp:      false,
+				supportsTopP:      false,
+				usesResponses:     true,
+				supportsStreaming: true,
+				supportsWebSearch: true,
+			},
+			{
+				model:             "openai/gpt-5",
+				supportsTemp:      true,
+				supportsTopP:      false,
+				usesResponses:     true,
+				supportsStreaming: true,
+				supportsWebSearch: true,
+			},
+			{
+				model:             "gpt-35-turbo", // Azure's name for GPT-3.5
+				supportsTemp:      true,
+				supportsTopP:      true,
+				supportsStreaming: true,
+			},
+			{
+				model:             "gpt-oss-120b",
+				supportsTemp:      true,
+				supportsTopP:      true,
+				supportsStreaming: true,
 			},
 			{
 				model:             "o1-mini",
